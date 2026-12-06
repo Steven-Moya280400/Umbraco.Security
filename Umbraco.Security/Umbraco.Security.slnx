@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="Umbraco.Security.Web/Umbraco.Security.Web.csproj" />
+  <Project Path="Umbraco.Security/Umbraco.Security.csproj" />
+</Solution>

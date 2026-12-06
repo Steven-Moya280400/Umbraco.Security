@@ -1,0 +1,6 @@
+{
+  "id": "Umbraco.Security",
+  "name": "Umbraco.Security",
+  "allowPackageTelemetry": true,
+  "extensions": []
+}

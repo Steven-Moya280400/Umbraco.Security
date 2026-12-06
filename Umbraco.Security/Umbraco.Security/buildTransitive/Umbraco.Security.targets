@@ -1,0 +1,21 @@
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <UmbracoSecurityContentFilesPath>$(MSBuildThisFileDirectory)..\App_Plugins\Umbraco.Security\**\*.*</UmbracoSecurityContentFilesPath>
+  </PropertyGroup>
+
+  <Target Name="CopyUmbracoSecurityAssets" BeforeTargets="BeforeBuild">
+    <ItemGroup>
+      <UmbracoSecurityContentFiles Include="$(UmbracoSecurityContentFilesPath)" />
+    </ItemGroup>
+    <Message Text="Copying Umbraco.Security files: $(UmbracoSecurityContentFilesPath) - #@(UmbracoSecurityContentFiles->Count()) files" Importance="high" />
+    <Copy SourceFiles="@(UmbracoSecurityContentFiles)" DestinationFiles="@(UmbracoSecurityContentFiles->'$(MSBuildProjectDirectory)\App_Plugins\Umbraco.Security\%(RecursiveDir)%(Filename)%(Extension)')" SkipUnchangedFiles="true" />
+  </Target>
+
+  <Target Name="ClearUmbracoSecurityAssets" BeforeTargets="Clean">
+    <ItemGroup>
+      <UmbracoSecurityDir Include="$(MSBuildProjectDirectory)\App_Plugins\Umbraco.Security\" />
+    </ItemGroup>
+    <Message Text="Clear old Umbraco.Security data" Importance="high" />
+    <RemoveDir Directories="@(UmbracoSecurityDir)" />
+  </Target>
+</Project>
